@@ -25,7 +25,7 @@ spec:
       containers:
         - name: shopnova-api
           # El pipeline de la Entrega 2 actualizará el tag con kubectl set image.
-          image: <TU_USUARIO_DOCKERHUB>/shopnova-api:latest
+          image: rinzler4791/shopnova-api:latest
           imagePullPolicy: Always
           ports:
             - name: http

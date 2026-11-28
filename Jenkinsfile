@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         // Cambiar por el usuario real de Docker Hub (o definirlo como variable global en Jenkins).
-        DOCKERHUB_USER = '<TU_USUARIO_DOCKERHUB>'
+        DOCKERHUB_USER = 'rinzler4791'
         IMAGE_NAME     = "${DOCKERHUB_USER}/shopnova-api"
         K8S_NAMESPACE  = 'shopnova'
     }

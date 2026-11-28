@@ -36,11 +36,9 @@ Ya vienen preinstalados en la imagen; si usas otro Jenkins, instálalos en *Mana
 
 1. *New Item* → nombre `shopnova-api` → tipo **Pipeline**.
 2. En *Pipeline*: Definition **Pipeline script from SCM**.
-3. SCM **Git**, Repository URL `https://github.com/<TU_USUARIO_GITHUB>/shopnova-api.git`, rama `*/main`.
+3. SCM **Git**, Repository URL `https://github.com/Rigo9119/shopnova-api.git`, rama `*/main`.
 4. Script Path: `Jenkinsfile`.
 5. Guarda y ejecuta **Build Now**.
-
-Antes del primer build, reemplaza `<TU_USUARIO_DOCKERHUB>` en el `Jenkinsfile` (variable `DOCKERHUB_USER`).
 
 ## Detener
 

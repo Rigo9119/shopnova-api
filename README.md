@@ -122,7 +122,7 @@ Configuración de Jenkins local: ver [`jenkins/README.md`](jenkins/README.md).
 ## Kubernetes (Entrega 2)
 
 `k8s/` contiene `namespace.yaml`, `deployment.yaml` (2 réplicas, probes en `/health`, requests/limits y anotaciones `prometheus.io/*`) y `service.yaml`.
-Antes de usarlo, reemplaza `<TU_USUARIO_DOCKERHUB>` en `deployment.yaml`.
+La imagen apunta a `rinzler4791/shopnova-api`.
 
 ```bash
 kubectl apply --dry-run=client -f k8s/

@@ -2,8 +2,8 @@
 
 **Materia:** Fundamentos de DevOps
 **Programa:** Maestría en Ingeniería de Software, Universidad de La Sabana
-**Repositorio:** https://github.com/<TU_USUARIO_GITHUB>/shopnova-api
-**Imagen:** https://hub.docker.com/r/<TU_USUARIO_DOCKERHUB>/shopnova-api
+**Repositorio:** https://github.com/Rigo9119/shopnova-api
+**Imagen:** https://hub.docker.com/r/rinzler4791/shopnova-api
 
 ## 1. Contexto
 
