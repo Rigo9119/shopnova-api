@@ -1,9 +1,10 @@
 # Documentación técnica - Laboratorio U2: CI/CD para ShopNova API
 
-**Materia:** Fundamentos de DevOps
-**Programa:** Maestría en Ingeniería de Software, Universidad de La Sabana
-**Repositorio:** https://github.com/Rigo9119/shopnova-api
-**Imagen:** https://hub.docker.com/r/rinzler4791/shopnova-api
+- **Autores:** Rigo Rosero Castillo, Jharvey Leonardo Valderrama Sepulveda
+- **Materia:** Fundamentos de DevOps
+- **Programa:** Maestría en Ingeniería de Software, Universidad de La Sabana
+- **Repositorio:** https://github.com/Rigo9119/shopnova-api
+- **Imagen:** https://hub.docker.com/r/rinzler4791/shopnova-api
 
 ## 1. Contexto
 

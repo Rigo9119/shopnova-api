@@ -3,6 +3,8 @@
 API de catálogo de **ShopNova**, un e-commerce mediano ficticio.
 Proyecto del laboratorio técnico U2 de Fundamentos de DevOps (Maestría en Ingeniería de Software, Universidad de La Sabana).
 
+**Autores:** Rigo Rosero Castillo, Jharvey Leonardo Valderrama Sepulveda
+
 - **Entrega 1 (actual):** CI con GitHub Actions y CD con Jenkins.
 - **Entrega 2 (pendiente):** despliegue en Kubernetes, SonarQube, Snyk, Prometheus y Grafana.
   La estructura ya está lista: manifiestos en `k8s/`, endpoint `/metrics` y puntos de extensión comentados en `ci.yml` y `Jenkinsfile`.
