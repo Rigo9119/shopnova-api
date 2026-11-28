@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Lint, pruebas y build Docker
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Setup de Node 20 con caché de npm
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Pruebas con cobertura
+        run: npm test -- --coverage
+
+      - name: Subir reporte de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 7
+
+      # ------------------------------------------------------------------
+      # ENTREGA 2 - Análisis de calidad con SonarQube.
+      # Requiere los secrets SONAR_TOKEN y SONAR_HOST_URL y un archivo
+      # sonar-project.properties que apunte a coverage/lcov.info.
+      # ------------------------------------------------------------------
+      # - name: Análisis SonarQube
+      #   uses: SonarSource/sonarqube-scan-action@v5
+      #   env:
+      #     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      #     SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+      # ------------------------------------------------------------------
+      # ENTREGA 2 - Análisis de vulnerabilidades de dependencias con Snyk.
+      # Requiere el secret SNYK_TOKEN.
+      # ------------------------------------------------------------------
+      # - name: Análisis Snyk
+      #   uses: snyk/actions/node@master
+      #   env:
+      #     SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      #   with:
+      #     args: --severity-threshold=high
+
+      - name: Build de la imagen Docker (sin publicar)
+        run: docker build -t shopnova-api:ci-${{ github.sha }} .

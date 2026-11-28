@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+coverage
+tests
+docs
+k8s
+jenkins
+.git
+.github
+.gitignore
+.editorconfig
+.dockerignore
+Dockerfile
+Jenkinsfile
+eslint.config.js
+*.md
+.env*
