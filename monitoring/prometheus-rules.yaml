@@ -1,0 +1,53 @@
+# Alertas básicas de ShopNova API. Se ven en Prometheus (Alerts) y en Grafana (Alerting > Alert rules).
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: shopnova-api
+  namespace: shopnova
+  labels:
+    app: shopnova-api
+spec:
+  groups:
+    - name: shopnova-api
+      rules:
+        - alert: ShopNovaApiDown
+          expr: sum(up{namespace="shopnova", job="shopnova-api"}) == 0 or absent(up{namespace="shopnova", job="shopnova-api"})
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: ShopNova API no responde
+            description: Prometheus no puede recolectar métricas de ningún pod de shopnova-api desde hace 1 minuto.
+
+        - alert: ShopNovaReplicasUnavailable
+          expr: |
+            kube_deployment_status_replicas_available{namespace="shopnova", deployment="shopnova-api"}
+              < kube_deployment_spec_replicas{namespace="shopnova", deployment="shopnova-api"}
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: Réplicas de ShopNova API no disponibles
+            description: "Hay {{ $value }} réplicas disponibles, menos de las deseadas, desde hace 2 minutos."
+
+        - alert: ShopNovaHighErrorRate
+          expr: |
+            sum(rate(http_requests_total{namespace="shopnova", status_code=~"5.."}[5m]))
+              / sum(rate(http_requests_total{namespace="shopnova"}[5m])) > 0.05
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: Tasa de errores 5xx alta en ShopNova API
+            description: Más del 5% de las peticiones responden 5xx en los últimos 5 minutos.
+
+        - alert: ShopNovaHighLatency
+          expr: |
+            histogram_quantile(0.95,
+              sum by (le) (rate(http_request_duration_seconds_bucket{namespace="shopnova"}[5m]))) > 0.5
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: Latencia p95 alta en ShopNova API
+            description: El percentil 95 de latencia supera 500 ms en los últimos 5 minutos.

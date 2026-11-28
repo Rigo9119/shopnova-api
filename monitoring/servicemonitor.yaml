@@ -1,0 +1,16 @@
+# Le indica a Prometheus que recolecte /metrics de los pods detrás del Service shopnova-api.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: shopnova-api
+  namespace: shopnova
+  labels:
+    app: shopnova-api
+spec:
+  selector:
+    matchLabels:
+      app: shopnova-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

@@ -1,0 +1,33 @@
+# Valores para el chart prometheus-community/kube-prometheus-stack.
+# Incluye Prometheus Operator, Prometheus, Alertmanager, Grafana,
+# node-exporter (CPU/memoria del nodo) y kube-state-metrics (estado de pods).
+
+prometheus:
+  prometheusSpec:
+    # Descubre ServiceMonitor y PrometheusRule de cualquier namespace, no solo los del release.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    retention: 2d
+    resources:
+      requests:
+        cpu: 100m
+        memory: 400Mi
+
+grafana:
+  # La contraseña de admin la genera el chart y queda en el Secret kube-prometheus-stack-grafana.
+  defaultDashboardsTimezone: browser
+  sidecar:
+    dashboards:
+      # Carga como dashboard cualquier ConfigMap con la etiqueta grafana_dashboard=1.
+      searchNamespace: ALL
+
+# Componentes del plano de control que el Kubernetes local de OrbStack no expone;
+# se deshabilitan para evitar targets caídos y alertas falsas.
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
