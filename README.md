@@ -130,24 +130,28 @@ kubectl apply --dry-run=client -f k8s/
 
 ## Evidencias
 
-Capturas en `docs/evidencias/`.
+Capturas completas y su explicación en [`docs/documentacion-tecnica.md`](docs/documentacion-tecnica.md#7-evidencias).
+
+### Lint y pruebas con cobertura (local)
+
+![Lint y cobertura](docs/evidencias/01-lint-coverage.png)
 
 ### GitHub Actions en verde
 
-<!-- ![CI en verde](docs/evidencias/01-github-actions.png) -->
-_Pendiente: captura del workflow CI con todos los steps en verde._
+![CI en verde](docs/evidencias/02-github-actions.png)
 
-### Artifact de cobertura
+### Pull request con el check de CI aprobado
 
-<!-- ![Artifact de cobertura](docs/evidencias/02-coverage-artifact.png) -->
-_Pendiente: captura del artifact `coverage-report` en el resumen del run._
+![PR a main](docs/evidencias/03-pr-main.png)
 
 ### Jenkins con todos los stages
 
-<!-- ![Jenkins stages](docs/evidencias/03-jenkins-stages.png) -->
-_Pendiente: captura de la vista de stages del job con todos en verde._
+![Jenkins stages](docs/evidencias/07-jenkins-build4-stages.png)
+
+### Publicación en Docker Hub (log del stage)
+
+![Digest publicado](docs/evidencias/08-jenkins-publicar-digest.png)
 
 ### Imagen en Docker Hub
 
-<!-- ![Docker Hub](docs/evidencias/04-dockerhub.png) -->
-_Pendiente: captura del repositorio en Docker Hub con las etiquetas `latest` y `<BUILD_NUMBER>-<sha>`._
+![Docker Hub](docs/evidencias/09-dockerhub-tags.png)

@@ -85,39 +85,56 @@ El bloque `post { always }` elimina las imágenes locales para no llenar el disc
 
 ## 7. Evidencias
 
-> Reemplaza cada marcador por la captura correspondiente (guárdalas en `docs/evidencias/`).
+### 7.1 Ejecución local de lint y pruebas
 
-### 7.1 Ejecución local de pruebas y lint
+`npm run lint` sin errores y `npm test -- --coverage` con 7 pruebas en verde y 100% de cobertura.
 
-`[CAPTURA: terminal con npm run lint y npm test -- --coverage en verde]`
+![Lint y cobertura](evidencias/01-lint-coverage.png)
 
 ### 7.2 Workflow de GitHub Actions en verde
 
-`[CAPTURA: pestaña Actions con el run de CI exitoso y todos los steps en verde]`
+Cada push a `main` ejecuta el workflow CI completo (checkout, Node 20, `npm ci`, lint, pruebas, artifact de cobertura y build de la imagen).
 
-### 7.3 Artifact de cobertura
+![GitHub Actions](evidencias/02-github-actions.png)
 
-`[CAPTURA: resumen del run mostrando el artifact coverage-report]`
+### 7.3 Check de CI en un pull request
 
-### 7.4 Check en un pull request
+El workflow también se ejecuta en cada pull request hacia `main`, de modo que el código se valida antes del merge.
 
-`[CAPTURA: PR hacia main con el check de CI aprobado]`
+![Pull request a main](evidencias/03-pr-main.png)
 
-### 7.5 Jenkins: credencial configurada
+### 7.4 Jenkins: pipeline con todos los stages
 
-`[CAPTURA: Credentials con el ID dockerhub-credentials (sin mostrar el token)]`
+Build #4 exitoso: clonar repositorio, instalar dependencias y pruebas, construir imagen, publicar en Docker Hub, despliegue en Kubernetes (deshabilitado) y post actions.
 
-### 7.6 Jenkins: pipeline con todos los stages
+![Jenkins stages](evidencias/07-jenkins-build4-stages.png)
 
-`[CAPTURA: Stage View o Pipeline Overview con los 5 stages en verde]`
+### 7.5 Jenkins: publicación de la imagen
 
-### 7.7 Jenkins: log de publicación
+Log del stage "Publicar imagen en Docker Hub": login con la credencial de Jenkins (token enmascarado) y push de las etiquetas `4-d8c6829` y `latest`.
 
-`[CAPTURA: consola del stage "Publicar imagen en Docker Hub" con el push exitoso]`
+![Digest publicado](evidencias/08-jenkins-publicar-digest.png)
 
-### 7.8 Imagen en Docker Hub
+### 7.6 Imagen en Docker Hub
 
-`[CAPTURA: repositorio shopnova-api en Docker Hub con las etiquetas latest y BUILD_NUMBER-sha]`
+Repositorio `rinzler4791/shopnova-api` con las etiquetas `latest` y `<BUILD_NUMBER>-<sha>`.
+
+![Docker Hub](evidencias/09-dockerhub-tags.png)
+
+### 7.7 Problemas encontrados y solución
+
+Los builds #1 a #3 fallaron; se conservan como evidencia del proceso de depuración.
+
+| Build | Error | Causa | Solución |
+| --- | --- | --- | --- |
+| #1 | `couldn't find remote ref refs/heads/master` | El job usaba la rama por defecto `*/master` y el repositorio usa `main`. | Cambiar el Branch Specifier del job a `*/main`. |
+| #2 y #3 | `unauthorized: incorrect username or password` en `docker login` | La credencial `dockerhub-credentials` no tenía un token válido de Docker Hub. | Generar un Personal Access Token con permiso Read & Write, validarlo con `docker login` y recrear la credencial en Jenkins. |
+
+![Build 1: rama master](evidencias/04-jenkins-build1-rama-master.png)
+
+![Build 2: login Docker Hub](evidencias/05-jenkins-build2-login-dockerhub.png)
+
+![Build 3: login Docker Hub](evidencias/06-jenkins-build3-login-dockerhub.png)
 
 ## 8. Conclusiones
 
