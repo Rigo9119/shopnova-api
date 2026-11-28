@@ -140,6 +140,10 @@ Capturas completas y su explicación en [`docs/documentacion-tecnica.md`](docs/d
 
 ![CI en verde](docs/evidencias/02-github-actions.png)
 
+### Reporte de cobertura (artifact de CI)
+
+![Reporte de cobertura](docs/evidencias/10-coverage-report.png)
+
 ### Pull request con el check de CI aprobado
 
 ![PR a main](docs/evidencias/03-pr-main.png)

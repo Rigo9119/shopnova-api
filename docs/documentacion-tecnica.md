@@ -97,31 +97,37 @@ Cada push a `main` ejecuta el workflow CI completo (checkout, Node 20, `npm ci`,
 
 ![GitHub Actions](evidencias/02-github-actions.png)
 
-### 7.3 Check de CI en un pull request
+### 7.3 Reporte de cobertura (artifact de CI)
+
+Reporte HTML de Jest descargado del artifact `coverage-report` del run de CI: 100% de statements, branches, functions y lines.
+
+![Reporte de cobertura](evidencias/10-coverage-report.png)
+
+### 7.4 Check de CI en un pull request
 
 El workflow también se ejecuta en cada pull request hacia `main`, de modo que el código se valida antes del merge.
 
 ![Pull request a main](evidencias/03-pr-main.png)
 
-### 7.4 Jenkins: pipeline con todos los stages
+### 7.5 Jenkins: pipeline con todos los stages
 
 Build #4 exitoso: clonar repositorio, instalar dependencias y pruebas, construir imagen, publicar en Docker Hub, despliegue en Kubernetes (deshabilitado) y post actions.
 
 ![Jenkins stages](evidencias/07-jenkins-build4-stages.png)
 
-### 7.5 Jenkins: publicación de la imagen
+### 7.6 Jenkins: publicación de la imagen
 
 Log del stage "Publicar imagen en Docker Hub": login con la credencial de Jenkins (token enmascarado) y push de las etiquetas `4-d8c6829` y `latest`.
 
 ![Digest publicado](evidencias/08-jenkins-publicar-digest.png)
 
-### 7.6 Imagen en Docker Hub
+### 7.7 Imagen en Docker Hub
 
 Repositorio `rinzler4791/shopnova-api` con las etiquetas `latest` y `<BUILD_NUMBER>-<sha>`.
 
 ![Docker Hub](evidencias/09-dockerhub-tags.png)
 
-### 7.7 Problemas encontrados y solución
+### 7.8 Problemas encontrados y solución
 
 Los builds #1 a #3 fallaron; se conservan como evidencia del proceso de depuración.
 
