@@ -144,4 +144,19 @@ Los builds #1 a #3 fallaron; se conservan como evidencia del proceso de depuraci
 
 ## 8. Conclusiones
 
-`[Completar: aprendizajes del laboratorio, dificultades encontradas y cómo se resolvieron]`
+- **Separar CI y CD aclara responsabilidades.**
+  GitHub Actions valida cada cambio (lint, pruebas, cobertura y build de la imagen) antes y después del merge, mientras Jenkins se encarga de producir y publicar el artefacto desplegable.
+  Así, un cambio que no pasa CI nunca llega a convertirse en una imagen publicada.
+- **El pull request convierte la CI en una puerta de calidad.**
+  Al ejecutarse también en `pull_request`, el workflow da retroalimentación antes de integrar el código a `main`, no solo después.
+- **La trazabilidad depende del etiquetado.**
+  Etiquetar cada imagen con `BUILD_NUMBER` y el hash corto del commit permite saber exactamente qué build y qué versión del código están en Docker Hub; `latest` sirve solo como referencia móvil.
+- **Los secretos se gestionan fuera del código.**
+  El token de Docker Hub vive únicamente en el almacén de credenciales de Jenkins, se inyecta con `withCredentials`, aparece enmascarado en los logs y se pasa con `--password-stdin`.
+- **Diseñar para pruebas desde el inicio reduce fricción.**
+  Separar `app.js` de `server.js` permitió probar todas las rutas con Supertest sin levantar el servidor y alcanzar 100% de cobertura.
+- **Los fallos del pipeline son información, no solo errores.**
+  Los builds fallidos tuvieron causas de configuración y no de código: la rama por defecto `master` del job frente a `main` en el repositorio, y un token de Docker Hub inválido.
+  Ambos se diagnosticaron leyendo el log del stage en rojo y reproduciendo el paso fuera del pipeline (por ejemplo, `docker login` en la terminal), lo que permitió aislar la causa antes de corregirla.
+- **La base para la Entrega 2 ya está lista.**
+  El endpoint `/metrics`, las anotaciones de Prometheus, los manifiestos de Kubernetes y los puntos de extensión comentados para SonarQube, Snyk y el despliegue permiten crecer el pipeline sin rediseñarlo.
