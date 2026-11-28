@@ -5,3 +5,5 @@ npm-debug.log*
 .env.*
 .DS_Store
 jenkins/jenkins_home/
+jenkins/jenkins.kubeconfig
+jenkins/.secrets/
