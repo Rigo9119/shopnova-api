@@ -8,20 +8,22 @@ on:
 
 permissions:
   contents: read
+  # Necesario para subir los reportes SARIF de Snyk a la pestaña Security.
+  security-events: write
 
 jobs:
   build-and-test:
-    name: Lint, pruebas y build Docker
+    name: Lint, pruebas, build Docker y Snyk
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout del código
         uses: actions/checkout@v4
 
-      - name: Setup de Node 20 con caché de npm
+      - name: Setup de Node 24 con caché de npm
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Instalar dependencias
@@ -41,27 +43,46 @@ jobs:
           path: coverage/
           retention-days: 7
 
-      # ------------------------------------------------------------------
-      # ENTREGA 2 - Análisis de calidad con SonarQube.
-      # Requiere los secrets SONAR_TOKEN y SONAR_HOST_URL y un archivo
-      # sonar-project.properties que apunte a coverage/lcov.info.
-      # ------------------------------------------------------------------
-      # - name: Análisis SonarQube
-      #   uses: SonarSource/sonarqube-scan-action@v5
-      #   env:
-      #     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-      #     SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-
-      # ------------------------------------------------------------------
-      # ENTREGA 2 - Análisis de vulnerabilidades de dependencias con Snyk.
-      # Requiere el secret SNYK_TOKEN.
-      # ------------------------------------------------------------------
-      # - name: Análisis Snyk
-      #   uses: snyk/actions/node@master
-      #   env:
-      #     SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-      #   with:
-      #     args: --severity-threshold=high
-
       - name: Build de la imagen Docker (sin publicar)
         run: docker build -t shopnova-api:ci-${{ github.sha }} .
+
+      # SonarQube corre en Jenkins (servidor local); aquí se analiza la seguridad con Snyk.
+      - name: Instalar Snyk CLI
+        uses: snyk/actions/setup@v1.0.0
+
+      # Puerta de seguridad: falla el CI si hay vulnerabilidades altas o críticas en dependencias.
+      - name: Snyk - dependencias (npm)
+        run: snyk test --severity-threshold=high --sarif-file-output=snyk-deps.sarif
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+      # Solo reporta: las vulnerabilidades de la imagen base se corrigen actualizando node:24-alpine.
+      - name: Snyk - imagen Docker
+        if: always()
+        continue-on-error: true
+        run: >-
+          snyk container test shopnova-api:ci-${{ github.sha }}
+          --file=Dockerfile --sarif-file-output=snyk-container.sarif
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+      - name: Publicar hallazgos de dependencias en GitHub Security
+        if: always() && hashFiles('snyk-deps.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: snyk-deps.sarif
+          category: snyk-dependencias
+
+      - name: Publicar hallazgos de la imagen en GitHub Security
+        if: always() && hashFiles('snyk-container.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: snyk-container.sarif
+          category: snyk-imagen
+
+      # Registra un snapshot en snyk.io para recibir alertas de nuevas vulnerabilidades.
+      - name: Snyk monitor
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: snyk monitor --project-name=shopnova-api
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}

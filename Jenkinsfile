@@ -6,6 +6,8 @@ pipeline {
         DOCKERHUB_USER = 'rinzler4791'
         IMAGE_NAME     = "${DOCKERHUB_USER}/shopnova-api"
         K8S_NAMESPACE  = 'shopnova'
+        // Nombre del contenedor de SonarQube en la red de jenkins/docker-compose.yml.
+        SONAR_HOST_URL = 'http://shopnova-sonarqube:9000'
     }
 
     options {
@@ -28,8 +30,23 @@ pipeline {
 
         stage('Instalar dependencias y pruebas') {
             steps {
-                // Node 20 viene instalado en la imagen de Jenkins (ver jenkins/Dockerfile).
-                sh 'npm ci && npm test'
+                // Node 24 viene instalado en la imagen de Jenkins (ver jenkins/Dockerfile).
+                // La cobertura (coverage/lcov.info) la consume SonarQube en el siguiente stage.
+                sh 'npm ci && npm test -- --coverage'
+            }
+        }
+
+        stage('Análisis SonarQube') {
+            steps {
+                // sonar.qualitygate.wait hace que el scanner espere el Quality Gate y falle el build si no pasa.
+                withCredentials([string(credentialsId: 'sonarqube-token', variable: 'SONAR_TOKEN')]) {
+                    sh '''
+                        sonar-scanner \
+                            -Dsonar.host.url="$SONAR_HOST_URL" \
+                            -Dsonar.qualitygate.wait=true \
+                            -Dsonar.qualitygate.timeout=300
+                    '''
+                }
             }
         }
 
@@ -62,14 +79,21 @@ pipeline {
 
         stage('Desplegar en Kubernetes') {
             steps {
-                // ENTREGA 2: reemplazar el echo por el despliegue real, por ejemplo:
-                // withKubeConfig([credentialsId: 'kubeconfig']) {
-                //     sh 'kubectl apply -f k8s/namespace.yaml'
-                //     sh 'kubectl apply -n $K8S_NAMESPACE -f k8s/'
-                //     sh 'kubectl set image deployment/shopnova-api shopnova-api=$IMAGE_NAME:$IMAGE_TAG -n $K8S_NAMESPACE'
-                //     sh 'kubectl rollout status deployment/shopnova-api -n $K8S_NAMESPACE'
-                // }
-                echo 'Despliegue en Kubernetes deshabilitado: se activa en la Entrega 2.'
+                // kubeconfig de la ServiceAccount jenkins-deployer (k8s/rbac-jenkins.yaml), con permisos solo en el namespace shopnova.
+                withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
+                    sh '''
+                        kubectl apply -f k8s/service.yaml
+                        sed "s|image: .*/shopnova-api:.*|image: $IMAGE_NAME:$IMAGE_TAG|" k8s/deployment.yaml > deployment.rendered.yaml
+                        grep -q "image: $IMAGE_NAME:$IMAGE_TAG" deployment.rendered.yaml || { echo "No se pudo fijar la imagen en el manifiesto"; exit 1; }
+                        kubectl apply -f deployment.rendered.yaml
+                        # Si el rollout no queda sano, vuelve a la versión anterior y falla el build.
+                        kubectl -n "$K8S_NAMESPACE" rollout status deployment/shopnova-api --timeout=120s || {
+                            kubectl -n "$K8S_NAMESPACE" rollout undo deployment/shopnova-api
+                            exit 1
+                        }
+                        kubectl -n "$K8S_NAMESPACE" get pods -l app=shopnova-api -o wide
+                    '''
+                }
             }
         }
     }
@@ -83,7 +107,7 @@ pipeline {
             '''
         }
         success {
-            echo "Pipeline OK: ${env.IMAGE_NAME}:${env.IMAGE_TAG} publicada."
+            echo "Pipeline OK: ${env.IMAGE_NAME}:${env.IMAGE_TAG} publicada y desplegada."
         }
         failure {
             echo 'Pipeline falló. Revisa el log del stage en rojo.'
