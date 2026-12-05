@@ -107,8 +107,9 @@ Resumen de resultados:
 
 - **SonarQube:** 0 bugs, 0 vulnerabilidades, 0 security hotspots, 0 code smells, 0 % de duplicación y Quality Gate aprobado.
 - **Snyk dependencias:** 0 vulnerabilidades en 72 dependencias de producción.
-- **Snyk imagen:** el primer análisis encontró 38 vulnerabilidades medias heredadas de `npm` en la imagen base.
+- **Snyk imagen:** el primer análisis encontró 38 vulnerabilidades (2 críticas, 28 altas y 8 medias) heredadas de `npm` en la imagen base, principalmente en `tar` y `undici`.
   Se corrigieron quitando `npm` de la imagen final, y el siguiente análisis reportó 0.
+- **Snyk sobre el repositorio:** la imagen de Jenkins (`jenkins/Dockerfile`) tiene 7 vulnerabilidades críticas y 55 altas heredadas de su imagen base; quedan documentadas como riesgo pendiente con su recomendación.
 - **Runtime:** migración de Node.js 20 (en fin de vida) a Node.js 24 LTS.
 - **Kubernetes:** despliegue con una ServiceAccount de mínimo privilegio y Pod Security Admission `restricted` en el namespace.
 
@@ -186,6 +187,9 @@ Run de `main` en verde con los steps de Snyk sobre dependencias e imagen.
 
 ### 7.6 Hallazgos de Snyk en GitHub Security
 
+Las 38 alertas que Snyk Container registró en el pull request #2, antes de quitar `npm` de la imagen.
+En `main`, después de la corrección, hay 0 alertas abiertas.
+
 ![GitHub Code scanning](evidencias/16-github-code-scanning.png)
 
 ### 7.7 Proyecto en Snyk
@@ -213,7 +217,7 @@ Los dos pods de `shopnova-api` en estado UP.
 **La automatización mueve los errores hacia la izquierda.**
 Antes, una vulnerabilidad en la imagen o un problema de calidad se descubría después de publicar, o nunca.
 Con Snyk en el pull request y el Quality Gate antes del build, el pipeline rechaza el cambio en minutos y en el punto donde corregirlo es más barato.
-Las 38 vulnerabilidades de la imagen se detectaron, se corrigieron y se verificaron sin salir del flujo del pull request.
+Las 38 vulnerabilidades de la imagen, 2 de ellas críticas, se detectaron, se corrigieron y se verificaron sin salir del flujo del pull request.
 
 **Desplegar deja de ser un evento.**
 Con el stage de despliegue, cada build exitoso termina en el clúster con una imagen trazable a su commit.
