@@ -128,6 +128,10 @@ Los tokens de Docker Hub, SonarQube y el kubeconfig viven en el almacén de cred
 
 `monitoring/generate-traffic.sh` genera tráfico de prueba (consultas válidas, 404 y health checks) para poblar las gráficas.
 
+**Problema encontrado:** al principio, los paneles de CPU y memoria solo mostraban la línea del límite.
+El kubelet del Kubernetes de OrbStack no publica métricas de contenedores en `/metrics/cadvisor` (la ruta que el chart lee por defecto), pero sí en `/metrics/resource`, con los mismos nombres de métricas.
+Se resolvió activando `kubelet.serviceMonitor.resource` en `monitoring/values.yaml`, después de confirmarlo consultando ambas rutas del kubelet y las series disponibles en Prometheus.
+
 ### 6.2 Dashboard "ShopNova API"
 
 | Panel | Pregunta que responde |
