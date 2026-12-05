@@ -1,11 +1,11 @@
 # ---------- Etapa 1: dependencias de producción ----------
-FROM node:20-alpine AS deps
+FROM node:24-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 # ---------- Etapa 2: imagen final ----------
-FROM node:20-alpine AS runtime
+FROM node:24-alpine AS runtime
 ENV NODE_ENV=production \
     PORT=3000
 WORKDIR /app

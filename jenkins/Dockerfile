@@ -1,4 +1,4 @@
-# Jenkins LTS con Docker CLI, Node 20, kubectl y SonarScanner para ejecutar el Jenkinsfile de ShopNova.
+# Jenkins LTS con Docker CLI, Node 24, kubectl y SonarScanner para ejecutar el Jenkinsfile de ShopNova.
 FROM jenkins/jenkins:lts-jdk17
 
 ARG TARGETARCH
@@ -11,9 +11,9 @@ USER root
 COPY --from=docker:27-cli /usr/local/bin/docker /usr/local/bin/docker
 COPY --from=docker/buildx-bin:0.38.2 /buildx /usr/libexec/docker/cli-plugins/docker-buildx
 
-# Node 20 + npm copiados desde la imagen oficial (misma versión que usa la app).
-COPY --from=node:20-bookworm-slim /usr/local/bin/node /usr/local/bin/node
-COPY --from=node:20-bookworm-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
+# Node 24 + npm copiados desde la imagen oficial (misma versión que usa la app).
+COPY --from=node:24-bookworm-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:24-bookworm-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 
 # kubectl (misma versión menor que el clúster) y SonarScanner CLI (usa el Java 17 de la imagen).
@@ -34,5 +34,4 @@ RUN jenkins-plugin-cli --plugins \
     git \
     credentials-binding \
     docker-workflow \
-    timestamper \
-    sonar
+    timestamper

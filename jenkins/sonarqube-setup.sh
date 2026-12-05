@@ -2,12 +2,10 @@
 # Configura SonarQube para el pipeline de ShopNova:
 #   1. Cambia la contraseña por defecto de admin por una aleatoria.
 #   2. Crea el proyecto shopnova-api y un token de análisis limitado a ese proyecto.
-#   3. Registra el webhook que avisa a Jenkins el resultado del Quality Gate.
 # Los secretos quedan en jenkins/.secrets/ (no se versiona).
 set -euo pipefail
 
 SONAR_URL="${SONAR_URL:-http://localhost:9000}"
-JENKINS_WEBHOOK="${JENKINS_WEBHOOK:-http://shopnova-jenkins:8080/sonarqube-webhook/}"
 PROJECT_KEY=shopnova-api
 SECRETS_DIR="$(dirname "$0")/.secrets"
 PASS_FILE="$SECRETS_DIR/sonarqube-admin-password"
@@ -41,15 +39,6 @@ if [ ! -f "$TOKEN_FILE" ]; then
     --data-urlencode "projectKey=$PROJECT_KEY" \
     | sed -E 's/.*"token":"([^"]+)".*/\1/' > "$TOKEN_FILE"
   echo "Token de análisis generado (guardado en $TOKEN_FILE)."
-fi
-
-if ! curl -sf -u "$AUTH" "$SONAR_URL/api/webhooks/list" | grep -q "$JENKINS_WEBHOOK"; then
-  # Solo laboratorio: SonarQube rechaza webhooks a IPs privadas (protección SSRF) y Jenkins vive en la red local de Docker.
-  curl -sf -u "$AUTH" -X POST "$SONAR_URL/api/settings/set" \
-    --data-urlencode key=sonar.validateWebhooks --data-urlencode value=false
-  curl -sf -u "$AUTH" -X POST "$SONAR_URL/api/webhooks/create" \
-    --data-urlencode name=jenkins --data-urlencode "url=$JENKINS_WEBHOOK" >/dev/null
-  echo "Webhook a Jenkins registrado: $JENKINS_WEBHOOK"
 fi
 
 echo "SonarQube listo. Siguiente paso: cargar el token en Jenkins (ver jenkins/README.md)."

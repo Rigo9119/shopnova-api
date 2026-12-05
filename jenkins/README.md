@@ -1,13 +1,14 @@
 # Jenkins local para ShopNova
 
-Imagen basada en `jenkins/jenkins:lts-jdk17` con Docker CLI, Node 20 y los plugins del pipeline ya instalados (`jenkins/Dockerfile`).
+Imagen basada en `jenkins/jenkins:lts-jdk17` con Docker CLI, Node 24, kubectl, SonarScanner CLI y los plugins del pipeline ya instalados (`jenkins/Dockerfile`).
 El contenedor usa el daemon Docker del host a través del socket montado.
+`docker-compose.yml` también levanta SonarQube Community en http://localhost:9000.
 
 ## 1. Levantar Jenkins
 
 ```bash
 cd jenkins
-docker compose up -d --build
+docker compose up -d --build   # Jenkins + SonarQube
 docker exec shopnova-jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 ```
 
@@ -23,6 +24,8 @@ Ya vienen preinstalados en la imagen; si usas otro Jenkins, instálalos en *Mana
 - Docker Pipeline
 - Timestamper
 
+kubectl y SonarScanner CLI van como binarios en la imagen; no requieren plugins.
+
 ## 3. Credencial de Docker Hub
 
 1. En Docker Hub: *Account Settings → Personal access tokens → Generate new token* (permiso Read & Write).
@@ -32,7 +35,29 @@ Ya vienen preinstalados en la imagen; si usas otro Jenkins, instálalos en *Mana
    - Password: el token generado
    - ID: `dockerhub-credentials`
 
-## 4. Crear el job
+## 4. SonarQube
+
+```bash
+./sonarqube-setup.sh
+```
+
+El script cambia la contraseña por defecto de `admin`, crea el proyecto `shopnova-api` y genera un token de análisis limitado a ese proyecto.
+Los secretos quedan en `jenkins/.secrets/` (ignorado por git).
+
+En Jenkins, crea una credencial **Secret text** con ID `sonarqube-token` y el contenido de `jenkins/.secrets/sonarqube-token`.
+El stage "Análisis SonarQube" ejecuta `sonar-scanner` con `sonar.qualitygate.wait=true`, así que el build falla si no pasa el Quality Gate.
+
+## 5. Acceso a Kubernetes
+
+```bash
+./kubeconfig.sh
+```
+
+Crea la ServiceAccount `jenkins-deployer` (`k8s/rbac-jenkins.yaml`), con permisos solo sobre Deployments, Services y Pods del namespace `shopnova`, y escribe `jenkins/jenkins.kubeconfig` (ignorado por git).
+
+En Jenkins, crea una credencial **Secret file** con ID `kubeconfig` y sube ese archivo.
+
+## 6. Crear el job
 
 1. *New Item* → nombre `shopnova-api` → tipo **Pipeline**.
 2. En *Pipeline*: Definition **Pipeline script from SCM**.
