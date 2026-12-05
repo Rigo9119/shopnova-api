@@ -38,7 +38,7 @@ if [ ! -f "$TOKEN_FILE" ]; then
   curl -sf -u "$AUTH" -X POST "$SONAR_URL/api/user_tokens/generate" \
     --data-urlencode "name=jenkins-$PROJECT_KEY" --data-urlencode type=PROJECT_ANALYSIS_TOKEN \
     --data-urlencode "projectKey=$PROJECT_KEY" \
-    | sed -nE 's/.*"token":"([^"]+)".*/\1/p' > "$TOKEN_FILE.tmp"
+    | sed -nE 's/.*"token":"([^"]+)".*/\1/p' > "$TOKEN_FILE.tmp" || true
   # Solo se guarda si se obtuvo un token, para no dejar un archivo vacío que bloquee las siguientes ejecuciones.
   [ -s "$TOKEN_FILE.tmp" ] && mv "$TOKEN_FILE.tmp" "$TOKEN_FILE" || { rm -f "$TOKEN_FILE.tmp"; echo "No se pudo generar el token." >&2; exit 1; }
   echo "Token de análisis generado (guardado en $TOKEN_FILE)."
