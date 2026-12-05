@@ -18,6 +18,7 @@ echo "Esperando a SonarQube en $SONAR_URL..."
 until curl -s "$SONAR_URL/api/system/status" | grep -q '"status":"UP"'; do sleep 3; done
 
 if [ ! -f "$PASS_FILE" ]; then
+  # El sufijo garantiza mayúscula, minúscula, dígito y símbolo (política de contraseñas de SonarQube).
   NEW_PASS="$(openssl rand -base64 18 | tr -d '/+=')Aa1!"
   curl -sf -u admin:admin -X POST "$SONAR_URL/api/users/change_password" \
     --data-urlencode login=admin --data-urlencode previousPassword=admin \
@@ -37,7 +38,9 @@ if [ ! -f "$TOKEN_FILE" ]; then
   curl -sf -u "$AUTH" -X POST "$SONAR_URL/api/user_tokens/generate" \
     --data-urlencode "name=jenkins-$PROJECT_KEY" --data-urlencode type=PROJECT_ANALYSIS_TOKEN \
     --data-urlencode "projectKey=$PROJECT_KEY" \
-    | sed -E 's/.*"token":"([^"]+)".*/\1/' > "$TOKEN_FILE"
+    | sed -nE 's/.*"token":"([^"]+)".*/\1/p' > "$TOKEN_FILE.tmp"
+  # Solo se guarda si se obtuvo un token, para no dejar un archivo vacío que bloquee las siguientes ejecuciones.
+  [ -s "$TOKEN_FILE.tmp" ] && mv "$TOKEN_FILE.tmp" "$TOKEN_FILE" || { rm -f "$TOKEN_FILE.tmp"; echo "No se pudo generar el token." >&2; exit 1; }
   echo "Token de análisis generado (guardado en $TOKEN_FILE)."
 fi
 

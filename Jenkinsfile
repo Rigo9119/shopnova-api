@@ -83,8 +83,14 @@ pipeline {
                 withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
                     sh '''
                         kubectl apply -f k8s/service.yaml
-                        sed "s|image: .*/shopnova-api:.*|image: $IMAGE_NAME:$IMAGE_TAG|" k8s/deployment.yaml | kubectl apply -f -
-                        kubectl -n "$K8S_NAMESPACE" rollout status deployment/shopnova-api --timeout=120s
+                        sed "s|image: .*/shopnova-api:.*|image: $IMAGE_NAME:$IMAGE_TAG|" k8s/deployment.yaml > deployment.rendered.yaml
+                        grep -q "image: $IMAGE_NAME:$IMAGE_TAG" deployment.rendered.yaml || { echo "No se pudo fijar la imagen en el manifiesto"; exit 1; }
+                        kubectl apply -f deployment.rendered.yaml
+                        # Si el rollout no queda sano, vuelve a la versión anterior y falla el build.
+                        kubectl -n "$K8S_NAMESPACE" rollout status deployment/shopnova-api --timeout=120s || {
+                            kubectl -n "$K8S_NAMESPACE" rollout undo deployment/shopnova-api
+                            exit 1
+                        }
                         kubectl -n "$K8S_NAMESPACE" get pods -l app=shopnova-api -o wide
                     '''
                 }

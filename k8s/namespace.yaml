@@ -4,3 +4,5 @@ metadata:
   name: shopnova
   labels:
     app.kubernetes.io/part-of: shopnova
+    # Pod Security Admission: rechaza pods privilegiados, hostPath, etc., aunque se filtre el token de Jenkins.
+    pod-security.kubernetes.io/enforce: restricted

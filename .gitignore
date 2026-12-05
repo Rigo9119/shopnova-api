@@ -7,3 +7,4 @@ npm-debug.log*
 jenkins/jenkins_home/
 jenkins/jenkins.kubeconfig
 jenkins/.secrets/
+deployment.rendered.yaml

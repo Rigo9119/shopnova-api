@@ -22,9 +22,11 @@ spec:
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: shopnova-api
-          # El pipeline de la Entrega 2 actualizará el tag con kubectl set image.
+          # Jenkins reemplaza el tag por <BUILD_NUMBER>-<sha> al desplegar (stage "Desplegar en Kubernetes").
           image: rinzler4791/shopnova-api:latest
           imagePullPolicy: Always
           ports:
@@ -55,3 +57,5 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
