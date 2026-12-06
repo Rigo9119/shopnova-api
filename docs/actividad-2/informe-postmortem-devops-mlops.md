@@ -102,6 +102,8 @@ Es la entrega continua de Humble y Farley (2010) extendida a un artefacto que en
 - **DVC:** versiona datos y modelos junto al código en Git.
 - **MLflow:** registra experimentos, métricas y versiones de modelos.
 - **Kubeflow:** orquesta pipelines de entrenamiento y despliegue sobre Kubernetes, el mismo orquestador que usa ShopNova.
+- **KServe:** sirve modelos como servicios en Kubernetes, con despliegue gradual.
+- **Evidently:** mide el drift de datos y de predicciones en producción.
 
 La figura 1 resume esta transición.
 
