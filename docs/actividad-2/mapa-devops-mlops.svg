@@ -81,8 +81,7 @@
 <line x1="929.0" y1="318" x2="1021.1428571428571" y2="400" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"/>
 <line x1="1187.0" y1="318" x2="1242.2857142857144" y2="400" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"/>
 <line x1="1445.0" y1="318" x2="1463.4285714285716" y2="400" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"/>
-<text x="578.8571428571429" y="390" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Etapa nueva</text>
-<text x="800" y="360.0" text-anchor="middle" font-size="13" fill="#64748b" style="paint-order:stroke" stroke="#ffffff" stroke-width="6">equivalencias entre etapas</text>
+<line x1="929.0" y1="318" x2="578.8571428571429" y2="400" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 4"/>
 <rect x="20.0" y="670" width="375.0" height="240" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
 <text x="40.0" y="704" font-size="18" font-weight="800" fill="#0f172a">Base común</text>
 <text x="42.0" y="738" font-size="14.5" fill="#1f2937">• Automatización de punta a punta</text>
@@ -113,4 +112,6 @@
 <text x="1227.0" y="866" font-size="14.5" fill="#1f2937">• Evidently: monitoreo de drift</text>
 <text x="800" y="960" text-anchor="middle" font-size="13" fill="#64748b">Fuentes: Murphy et al. (2018), How SRE relates to DevOps; Jernström &amp; Palmer (2020), Spotify Engineering; Humble &amp; Farley (2010), Continuous Delivery; Sculley et al. (2015), Hidden technical debt in ML systems.</text>
 <text x="800" y="982" text-anchor="middle" font-size="13" fill="#64748b">Rigo Rosero Castillo, Jharvey Leonardo Valderrama Sepulveda · Fundamentos de DevOps U3 · Universidad de La Sabana</text>
+<text x="800" y="360.0" text-anchor="middle" font-size="13" fill="#64748b" style="paint-order:stroke" stroke="#ffffff" stroke-width="7" stroke-linejoin="round">equivalencias entre etapas</text>
+<text x="578.8571428571429" y="378" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309" style="paint-order:stroke" stroke="#ffffff" stroke-width="7" stroke-linejoin="round">Cambio clave: el build se vuelve entrenamiento</text>
 </svg>

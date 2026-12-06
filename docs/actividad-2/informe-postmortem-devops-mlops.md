@@ -120,8 +120,6 @@ Llevar estas prácticas a MLOps no exige empezar de cero, sino ampliar lo que se
 
 ## Referencias
 
-Beyer, B., Murphy, N. R., Rensin, D. K., Kawahara, K., & Thorne, S. (Eds.). (2018). *The site reliability workbook: Practical ways to implement SRE*. O'Reilly Media.
-
 Humble, J., & Farley, D. (2010). *Continuous delivery: Reliable software releases through build, test, and deployment automation*. Addison-Wesley Professional.
 
 Jernström, M., & Palmer, J. (2020, 27 de agosto). *How we improved developer productivity for our DevOps teams*. Spotify Engineering. https://engineering.atspotify.com/2020/08/how-we-improved-developer-productivity-for-our-devops-teams/
