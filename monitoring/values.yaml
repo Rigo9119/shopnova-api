@@ -31,3 +31,11 @@ kubeEtcd:
   enabled: false
 kubeProxy:
   enabled: false
+
+# El kubelet de OrbStack no publica métricas de contenedores en /metrics/cadvisor (solo machine_*),
+# pero sí en /metrics/resource con los mismos nombres (container_cpu_usage_seconds_total,
+# container_memory_working_set_bytes), que usan los paneles de CPU y memoria del dashboard.
+kubelet:
+  serviceMonitor:
+    resource: true
+    resourcePath: /metrics/resource
