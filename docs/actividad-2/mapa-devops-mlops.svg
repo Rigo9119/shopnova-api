@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" font-family="-apple-system, Helvetica Neue, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="1000" fill="#ffffff"/>
+<text x="800" y="48" text-anchor="middle" font-size="30" font-weight="800" fill="#0f172a">Transición DevOps → MLOps: el pipeline de ShopNova como punto de partida</text>
+<text x="800" y="78" text-anchor="middle" font-size="15" fill="#475569">Cada etapa del pipeline actual tiene un equivalente en MLOps; lo que cambia es qué se versiona, qué se prueba y qué se monitorea</text>
+<rect x="20" y="110" width="1560" height="212" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="40" y="142" font-size="19" font-weight="800" fill="#1d4ed8">DevOps: pipeline actual de ShopNova API</text>
+<text x="1560" y="142" text-anchor="end" font-size="13.5" fill="#1e40af">Artefacto versionado: el código</text>
+<rect x="40.0" y="165" width="230.0" height="108" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="155.0" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Código</text>
+<text x="155.0" y="219" text-anchor="middle" font-size="13.5" fill="#334155">Git + pull request</text>
+<rect x="298.0" y="165" width="230.0" height="108" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="413.0" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">CI</text>
+<text x="413.0" y="219" text-anchor="middle" font-size="13.5" fill="#334155">Lint y pruebas</text>
+<text x="413.0" y="238" text-anchor="middle" font-size="13.5" fill="#334155">GitHub Actions</text>
+<line x1="272.0" y1="219.0" x2="295.0" y2="219.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="556.0" y="165" width="230.0" height="108" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="671.0" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Seguridad</text>
+<text x="671.0" y="219" text-anchor="middle" font-size="13.5" fill="#334155">SonarQube</text>
+<text x="671.0" y="238" text-anchor="middle" font-size="13.5" fill="#334155">Snyk</text>
+<line x1="530.0" y1="219.0" x2="553.0" y2="219.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="814.0" y="165" width="230.0" height="108" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="929.0" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Artefacto</text>
+<text x="929.0" y="219" text-anchor="middle" font-size="13.5" fill="#334155">Imagen Docker</text>
+<text x="929.0" y="238" text-anchor="middle" font-size="13.5" fill="#334155">Docker Hub</text>
+<line x1="788.0" y1="219.0" x2="811.0" y2="219.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="1072.0" y="165" width="230.0" height="108" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="1187.0" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Despliegue</text>
+<text x="1187.0" y="219" text-anchor="middle" font-size="13.5" fill="#334155">Kubernetes</text>
+<text x="1187.0" y="238" text-anchor="middle" font-size="13.5" fill="#334155">rollback automático</text>
+<line x1="1046.0" y1="219.0" x2="1069.0" y2="219.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="1330.0" y="165" width="230.0" height="108" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="1445.0" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Monitoreo</text>
+<text x="1445.0" y="219" text-anchor="middle" font-size="13.5" fill="#334155">Prometheus</text>
+<text x="1445.0" y="238" text-anchor="middle" font-size="13.5" fill="#334155">Grafana + alertas</text>
+<line x1="1304.0" y1="219.0" x2="1327.0" y2="219.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah)"/>
+<path d="M1445.0,273 v20 H155.0 v-16" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="800" y="309" text-anchor="middle" font-size="12.5" fill="#1e40af">Retroalimentación: alertas y postmortems generan cambios en el código</text>
+<rect x="20" y="400" width="1560" height="230" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+<text x="40" y="432" font-size="19" font-weight="800" fill="#15803d">MLOps: el mismo pipeline para un modelo de recomendación de productos</text>
+<text x="1560" y="432" text-anchor="end" font-size="13.5" fill="#166534">Artefactos versionados: código + datos + modelo</text>
+<rect x="40.0" y="455" width="193.14285714285714" height="108" rx="12" fill="#ffffff" stroke="#22c55e" stroke-width="2"/>
+<text x="136.57142857142856" y="485" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Datos + código</text>
+<text x="136.57142857142856" y="509" text-anchor="middle" font-size="13.5" fill="#334155">DVC versiona datos</text>
+<text x="136.57142857142856" y="528" text-anchor="middle" font-size="13.5" fill="#334155">Git versiona código</text>
+<rect x="261.1428571428571" y="455" width="193.14285714285714" height="108" rx="12" fill="#ffffff" stroke="#22c55e" stroke-width="2"/>
+<text x="357.71428571428567" y="485" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Validación de datos</text>
+<text x="357.71428571428567" y="509" text-anchor="middle" font-size="13.5" fill="#334155">Esquema, calidad</text>
+<text x="357.71428571428567" y="528" text-anchor="middle" font-size="13.5" fill="#334155">y distribución</text>
+<line x1="235.1428571428571" y1="509.0" x2="258.1428571428571" y2="509.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="482.2857142857143" y="455" width="193.14285714285714" height="108" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="3"/>
+<text x="578.8571428571429" y="485" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Entrenamiento</text>
+<text x="578.8571428571429" y="509" text-anchor="middle" font-size="13.5" fill="#334155">Pipeline reproducible</text>
+<text x="578.8571428571429" y="528" text-anchor="middle" font-size="13.5" fill="#334155">Kubeflow</text>
+<line x1="456.2857142857143" y1="509.0" x2="479.2857142857143" y2="509.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="703.4285714285714" y="455" width="193.14285714285714" height="108" rx="12" fill="#ffffff" stroke="#22c55e" stroke-width="2"/>
+<text x="800.0" y="485" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Evaluación</text>
+<text x="800.0" y="509" text-anchor="middle" font-size="13.5" fill="#334155">Precisión, sesgo</text>
+<text x="800.0" y="528" text-anchor="middle" font-size="13.5" fill="#334155">frente a umbrales</text>
+<line x1="677.4285714285714" y1="509.0" x2="700.4285714285714" y2="509.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="924.5714285714286" y="455" width="193.14285714285714" height="108" rx="12" fill="#ffffff" stroke="#22c55e" stroke-width="2"/>
+<text x="1021.1428571428571" y="485" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Registro de modelo</text>
+<text x="1021.1428571428571" y="509" text-anchor="middle" font-size="13.5" fill="#334155">Versión y linaje</text>
+<text x="1021.1428571428571" y="528" text-anchor="middle" font-size="13.5" fill="#334155">MLflow</text>
+<line x1="898.5714285714286" y1="509.0" x2="921.5714285714286" y2="509.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="1145.7142857142858" y="455" width="193.14285714285714" height="108" rx="12" fill="#ffffff" stroke="#22c55e" stroke-width="2"/>
+<text x="1242.2857142857144" y="485" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Despliegue gradual</text>
+<text x="1242.2857142857144" y="509" text-anchor="middle" font-size="13.5" fill="#334155">Canary / shadow</text>
+<text x="1242.2857142857144" y="528" text-anchor="middle" font-size="13.5" fill="#334155">Kubernetes</text>
+<line x1="1119.7142857142858" y1="509.0" x2="1142.7142857142858" y2="509.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="1366.857142857143" y="455" width="193.14285714285714" height="108" rx="12" fill="#ffffff" stroke="#22c55e" stroke-width="2"/>
+<text x="1463.4285714285716" y="485" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Monitoreo de drift</text>
+<text x="1463.4285714285716" y="509" text-anchor="middle" font-size="13.5" fill="#334155">Datos y predicciones</text>
+<text x="1463.4285714285716" y="528" text-anchor="middle" font-size="13.5" fill="#334155">dispara reentrenamiento</text>
+<line x1="1340.857142857143" y1="509.0" x2="1363.857142857143" y2="509.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah)"/>
+<path d="M1463.4285714285716,563 v24 H578.8571428571429 v-20" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="1021.1428571428571" y="605" text-anchor="middle" font-size="12.5" font-weight="600" fill="#166534">Ciclo de reentrenamiento: el modelo envejece aunque nadie cambie el código</text>
+<line x1="155.0" y1="328" x2="136.57142857142856" y2="400" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="413.0" y1="328" x2="357.71428571428567" y2="400" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="671.0" y1="328" x2="800.0" y2="400" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="929.0" y1="328" x2="1021.1428571428571" y2="400" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="1187.0" y1="328" x2="1242.2857142857144" y2="400" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="1445.0" y1="328" x2="1463.4285714285716" y2="400" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="929.0" y1="328" x2="578.8571428571429" y2="400" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="20.0" y="670" width="375.0" height="240" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="40.0" y="704" font-size="18" font-weight="800" fill="#0f172a">Base común</text>
+<text x="42.0" y="738" font-size="14.5" fill="#1f2937">• Automatización de punta a punta</text>
+<text x="42.0" y="770" font-size="14.5" fill="#1f2937">• Cambios pequeños y frecuentes</text>
+<text x="42.0" y="802" font-size="14.5" fill="#1f2937">• Medición: métricas y alertas</text>
+<text x="42.0" y="834" font-size="14.5" fill="#1f2937">• Postmortems sin culpables</text>
+<text x="42.0" y="866" font-size="14.5" fill="#1f2937">• Infraestructura como código</text>
+<rect x="415.0" y="670" width="375.0" height="240" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+<text x="435.0" y="704" font-size="18" font-weight="800" fill="#9a3412">Nuevos retos en MLOps</text>
+<text x="437.0" y="738" font-size="14.5" fill="#1f2937">• Degradación silenciosa (data drift)</text>
+<text x="437.0" y="770" font-size="14.5" fill="#1f2937">• Reproducir = código + datos +</text>
+<text x="451.0" y="802" font-size="14.5" fill="#1f2937">hiperparámetros + entorno</text>
+<text x="437.0" y="834" font-size="14.5" fill="#1f2937">• Pruebas no deterministas</text>
+<text x="437.0" y="866" font-size="14.5" fill="#1f2937">• Sesgo y explicabilidad</text>
+<rect x="810.0" y="670" width="375.0" height="240" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="830.0" y="704" font-size="18" font-weight="800" fill="#5b21b6">Cómo cambia el pipeline</text>
+<text x="832.0" y="738" font-size="14.5" fill="#1f2937">• Pruebas → validación de datos</text>
+<text x="832.0" y="770" font-size="14.5" fill="#1f2937">• Build → entrenamiento</text>
+<text x="832.0" y="802" font-size="14.5" fill="#1f2937">• Quality Gate → umbrales del modelo</text>
+<text x="832.0" y="834" font-size="14.5" fill="#1f2937">• Registro → linaje del modelo</text>
+<text x="832.0" y="866" font-size="14.5" fill="#1f2937">• Lineal → ciclo con reentrenamiento</text>
+<rect x="1205.0" y="670" width="375.0" height="240" rx="14" fill="#ecfeff" stroke="#67e8f9" stroke-width="1.5"/>
+<text x="1225.0" y="704" font-size="18" font-weight="800" fill="#155e75">Herramientas emergentes</text>
+<text x="1227.0" y="738" font-size="14.5" fill="#1f2937">• DVC: versiona datos y modelos</text>
+<text x="1227.0" y="770" font-size="14.5" fill="#1f2937">• MLflow: experimentos y registro</text>
+<text x="1227.0" y="802" font-size="14.5" fill="#1f2937">• Kubeflow: pipelines en Kubernetes</text>
+<text x="1227.0" y="834" font-size="14.5" fill="#1f2937">• KServe: servir modelos</text>
+<text x="1227.0" y="866" font-size="14.5" fill="#1f2937">• Evidently: monitoreo de drift</text>
+<text x="800" y="960" text-anchor="middle" font-size="13" fill="#64748b">Fuentes: Murphy et al. (2018), How SRE relates to DevOps; Jernström &amp; Palmer (2020), Spotify Engineering; Humble &amp; Farley (2010), Continuous Delivery; Sculley et al. (2015), Hidden technical debt in ML systems.</text>
+<text x="800" y="982" text-anchor="middle" font-size="13" fill="#64748b">Rigo Rosero Castillo, Jharvey Leonardo Valderrama Sepulveda · Fundamentos de DevOps U3 · Universidad de La Sabana</text>
+<text x="800" y="360.0" text-anchor="middle" font-size="13" fill="#64748b" style="paint-order:stroke" stroke="#ffffff" stroke-width="7" stroke-linejoin="round">equivalencias entre etapas</text>
+<text x="578.8571428571429" y="378" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309" style="paint-order:stroke" stroke="#ffffff" stroke-width="7" stroke-linejoin="round">Cambio clave: el build se vuelve entrenamiento</text>
+</svg>
