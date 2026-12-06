@@ -14,7 +14,7 @@
 ## 1. Contexto del caso
 
 ShopNova API es la API de catálogo de un e-commerce ficticio.
-Durante las unidades 2 y 3 se construyó su pipeline: integración continua en GitHub Actions, entrega y despliegue con Jenkins hacia Kubernetes, análisis con SonarQube y Snyk, y monitoreo con Prometheus y Grafana.
+Su pipeline integra GitHub Actions, Jenkins, Kubernetes, SonarQube, Snyk, Prometheus y Grafana.
 Este postmortem analiza los incidentes reales de esa implementación.
 Sigue la práctica de postmortem sin culpables, que SRE y DevOps comparten para contrarrestar "reacciones poco útiles cargadas de adrenalina" (Murphy et al., 2018).
 
@@ -34,17 +34,17 @@ Sigue la práctica de postmortem sin culpables, que SRE y DevOps comparten para 
 - **El pipeline detectó los problemas antes de producción.**
   Las 38 vulnerabilidades aparecieron en el pull request, no en el clúster, y la corrección se verificó en el mismo flujo.
 - **Cada fallo dejó evidencia.**
-  Los logs de Jenkins, los reportes SARIF y las métricas permitieron diagnosticar sin suposiciones.
+  Logs, reportes SARIF y métricas permitieron diagnosticar sin suposiciones.
 - **El despliegue es recuperable.**
-  Cada imagen se etiqueta con el número de build y el commit, y un rollout fallido ejecuta `kubectl rollout undo` automáticamente.
+  Un rollout fallido ejecuta `kubectl rollout undo` automáticamente.
   Esto refleja el principio "los accidentes son normales": es más rentable "acelerar la recuperación que prevenir accidentes" (Murphy et al., 2018).
 
 ### 2.3 ¿Qué salió mal?
 
 - **La configuración falló más que el código.**
-  Ningún incidente vino de la lógica de la aplicación: fueron credenciales, versiones, imágenes base y entorno.
+  Ningún incidente vino de la lógica de la aplicación.
 - **Un análisis informativo no protege.**
-  El análisis de la imagen no bloqueaba el pipeline, así que una imagen con 2 vulnerabilidades críticas pudo construirse en CI.
+  El análisis de la imagen no bloqueaba el pipeline, así que una imagen con vulnerabilidades críticas se construyó en CI.
 - **El monitoreo se validó tarde.**
   Nadie verificó que cada panel recibiera datos hasta tomar las evidencias.
 
@@ -54,7 +54,7 @@ Sigue la práctica de postmortem sin culpables, que SRE y DevOps comparten para 
   "La medición es absolutamente clave" para DevOps y SRE (Murphy et al., 2018), pero un panel vacío es peor que no tener panel, porque da una falsa sensación de control.
 - **La estandarización reduce la fricción.**
   Spotify reemplazó más de 200 servidores Jenkins independientes por un CI/CD centralizado y redujo de 14 días a menos de 5 minutos la creación de un servicio nuevo (Jernström & Palmer, 2020).
-  En una escala pequeña vivimos el mismo problema: cada herramienta configurada a mano fue una fuente de error.
+  A menor escala vivimos lo mismo: cada herramienta configurada a mano fue una fuente de error.
 - **Lo heredado también es superficie de ataque.**
   SonarQube no encontró problemas en el código propio, pero Snyk sí los encontró en la imagen base y en la imagen de Jenkins.
 
@@ -74,12 +74,13 @@ Sigue la práctica de postmortem sin culpables, que SRE y DevOps comparten para 
 MLOps aplica las prácticas de DevOps al ciclo de vida de los modelos de machine learning.
 Si DevOps es la filosofía y SRE una implementación concreta ("class SRE implements interface DevOps", Murphy et al., 2018), MLOps puede verse como otra implementación, especializada en sistemas cuyo comportamiento depende de los datos.
 La diferencia central es qué se versiona y qué se prueba: en DevOps el artefacto es el código; en MLOps son el código, los datos y el modelo entrenado.
+Además, el modelo es la parte menor: "solo una pequeña fracción de los sistemas de ML reales está compuesta por código de ML" (Sculley et al., 2015, p. 2497); el resto es infraestructura, justo lo que un pipeline DevOps ya automatiza.
 
 ### 3.2 Nuevos retos
 
-- **Degradación silenciosa:** un modelo puede empeorar sin ningún cambio en el código, cuando los datos de producción cambian (data drift).
-- **Reproducibilidad:** reproducir un modelo exige conocer el código, la versión exacta de los datos, los hiperparámetros y el entorno.
-- **Pruebas no deterministas:** no basta con pruebas unitarias; hay que validar los datos y evaluar métricas como precisión y sesgo frente a umbrales.
+- **Degradación silenciosa:** un modelo puede empeorar sin cambios en el código cuando cambian los datos (data drift); por eso las pruebas "no son suficientes" y se requiere monitoreo en vivo (Sculley et al., 2015).
+- **Dependencias de datos:** "cambiar cualquier cosa cambia todo" (principio CACE), y a diferencia del código no hay compiladores que detecten estas dependencias (Sculley et al., 2015).
+- **Pruebas no deterministas:** hay que validar los datos y evaluar precisión y sesgo frente a umbrales.
 
 ### 3.3 Cómo se adapta el pipeline
 
@@ -114,7 +115,7 @@ La figura 1 resume esta transición.
 ## 4. Conclusión
 
 El pipeline de ShopNova cumplió su función principal: hizo visibles los problemas antes de producción.
-Sus fallos fueron de configuración y de validación, lo que confirma que DevOps es tanto cultura y verificación como herramientas.
+Sus fallos fueron de configuración y validación: DevOps es tanto cultura y verificación como herramientas.
 Llevar estas prácticas a MLOps no exige empezar de cero, sino ampliar lo que se versiona, se prueba y se monitorea para incluir los datos y los modelos.
 
 ## Referencias
@@ -126,3 +127,5 @@ Humble, J., & Farley, D. (2010). *Continuous delivery: Reliable software release
 Jernström, M., & Palmer, J. (2020, 27 de agosto). *How we improved developer productivity for our DevOps teams*. Spotify Engineering. https://engineering.atspotify.com/2020/08/how-we-improved-developer-productivity-for-our-devops-teams/
 
 Murphy, N. R., Fong-Jones, L., Beyer, B., Underwood, T., Nolan, L., & Rensin, D. (2018). How SRE relates to DevOps. En B. Beyer, N. R. Murphy, D. K. Rensin, K. Kawahara, & S. Thorne (Eds.), *The site reliability workbook: Practical ways to implement SRE*. O'Reilly Media. https://sre.google/workbook/how-sre-relates/
+
+Sculley, D., Holt, G., Golovin, D., Davydov, E., Phillips, T., Ebner, D., Chaudhary, V., Young, M., Crespo, J.-F., & Dennison, D. (2015). Hidden technical debt in machine learning systems. En *Advances in Neural Information Processing Systems 28* (pp. 2494-2502). https://papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html

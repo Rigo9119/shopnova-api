@@ -111,6 +111,6 @@
 <text x="1227.0" y="802" font-size="14.5" fill="#1f2937">• Kubeflow: pipelines en Kubernetes</text>
 <text x="1227.0" y="834" font-size="14.5" fill="#1f2937">• KServe: servir modelos</text>
 <text x="1227.0" y="866" font-size="14.5" fill="#1f2937">• Evidently: monitoreo de drift</text>
-<text x="800" y="960" text-anchor="middle" font-size="13" fill="#64748b">Fuentes: Murphy et al. (2018), How SRE relates to DevOps; Jernström &amp; Palmer (2020), Spotify Engineering; Humble &amp; Farley (2010), Continuous Delivery.</text>
+<text x="800" y="960" text-anchor="middle" font-size="13" fill="#64748b">Fuentes: Murphy et al. (2018), How SRE relates to DevOps; Jernström &amp; Palmer (2020), Spotify Engineering; Humble &amp; Farley (2010), Continuous Delivery; Sculley et al. (2015), Hidden technical debt in ML systems.</text>
 <text x="800" y="982" text-anchor="middle" font-size="13" fill="#64748b">Rigo Rosero Castillo, Jharvey Leonardo Valderrama Sepulveda · Fundamentos de DevOps U3 · Universidad de La Sabana</text>
 </svg>
