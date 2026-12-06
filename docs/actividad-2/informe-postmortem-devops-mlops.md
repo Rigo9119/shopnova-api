@@ -42,11 +42,11 @@ Sigue la práctica de postmortem sin culpables, que SRE y DevOps comparten para 
 ### 2.3 ¿Qué salió mal?
 
 - **La configuración falló más que el código.**
-  Ninguno de los cuatro incidentes vino de la lógica de la aplicación: fueron credenciales, versiones, imágenes base y diferencias del entorno.
+  Ningún incidente vino de la lógica de la aplicación: fueron credenciales, versiones, imágenes base y entorno.
 - **Un análisis informativo no protege.**
   El análisis de la imagen no bloqueaba el pipeline, así que una imagen con 2 vulnerabilidades críticas pudo construirse en CI.
 - **El monitoreo se validó tarde.**
-  El dashboard existía, pero nadie verificó que cada panel recibiera datos hasta tomar las evidencias.
+  Nadie verificó que cada panel recibiera datos hasta tomar las evidencias.
 
 ### 2.4 ¿Qué aprendimos?
 
@@ -83,7 +83,7 @@ La diferencia central es qué se versiona y qué se prueba: en DevOps el artefac
 
 ### 3.3 Cómo se adapta el pipeline
 
-Tomando ShopNova como ejemplo, un modelo de recomendación de productos necesitaría:
+Un modelo de recomendación de productos para ShopNova necesitaría:
 
 | Etapa en ShopNova (DevOps) | Equivalente en MLOps |
 | --- | --- |
